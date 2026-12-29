@@ -542,3 +542,46 @@ function flixita_admin_install_plugin() {
         $result = activate_plugin( 'daddy-plus/daddy-plus.php' );
     }
 }	
+
+
+// Excerpt Button Label
+if ( ! function_exists( 'flixita_excerpt_btn' ) ) :
+function flixita_excerpt_btn() {
+	$blog_excerpt_btn		= get_theme_mod('blog_excerpt_btn',flixita_get_default_option( 'blog_excerpt_btn' )); 
+	if(!empty($blog_excerpt_btn)){
+	?>
+	<a href="<?php echo esc_url(get_the_permalink()); ?>" class="more-link"><?php echo wp_kses_post($blog_excerpt_btn); ?></a>
+<?php }}
+endif;
+
+// excerpt length
+function flixita_excerpt_length( $length ) {
+	 $blog_excerpt_length= get_theme_mod('blog_excerpt_length',flixita_get_default_option( 'blog_excerpt_length' )); 
+    if( $blog_excerpt_length == 1000 ) {
+        return 9999;
+    }
+    return esc_html( $blog_excerpt_length );
+}
+add_filter( 'excerpt_length', 'flixita_excerpt_length', 999 );
+
+// excerpt more
+function flixita_excerpt_more( $more ) {
+	return '…';
+}
+add_filter( 'excerpt_more', 'flixita_excerpt_more' );
+
+if ( ! function_exists( 'flixita_post_content' ) ) :
+function flixita_post_content() {
+	$enable_blog_excerpt		= get_theme_mod('enable_blog_excerpt',flixita_get_default_option( 'enable_blog_excerpt' )); 
+	 if($enable_blog_excerpt == '1' && !is_single()):
+		the_excerpt();flixita_excerpt_btn();
+	 else:
+		 the_content( 
+				sprintf( 
+					__( 'Read More', 'flixita' ), 
+					'<span class="screen-reader-text">  '.esc_html(get_the_title()).'</span>' 
+				) 
+			);
+	endif;
+	 }
+endif;

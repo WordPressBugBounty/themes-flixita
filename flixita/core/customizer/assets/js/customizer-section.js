@@ -27,6 +27,14 @@ function flixitashomesettingsscroll(section_id) {
         case 'accordion-section-blog_section_set':
             scroll_section_id = "flixita-blog-section";
             break;
+		
+		case 'accordion-section-top_news_section_set':
+            scroll_section_id = "top-news-section";
+            break;
+
+		case 'accordion-section-features_story_section_set':
+            scroll_section_id = "features-story-section";
+            break;		
     }
 
     if ($contents.find('#' + scroll_section_id).length > 0) {

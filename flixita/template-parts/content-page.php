@@ -64,12 +64,7 @@ $blog_archive_ordering = get_theme_mod( 'blog_archive_ordering', flixita_get_def
 			</div>	
 			<?php
 			elseif ( 'content' === $blog_data_order ) : 
-			the_content( 
-					sprintf( 
-						__( 'Read More', 'flixita' ), 
-						'<span class="screen-reader-text">  '.esc_html(get_the_title()).'</span>' 
-					) 
-				);
+				flixita_post_content();
 			endif;	
 		?>
 		 <?php  endforeach; ?>

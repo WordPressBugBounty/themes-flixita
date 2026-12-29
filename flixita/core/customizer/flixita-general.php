@@ -260,6 +260,62 @@ function flixita_general_customize($wp_customize)
         ) ,
     )));
 	
+	// Head //
+    $wp_customize->add_setting('blog_excerpt_head', array(
+        'capability' => 'edit_theme_options',
+        'sanitize_callback' => 'flixita_sanitize_text',
+        'priority' => 3,
+    ));
+
+    $wp_customize->add_control('blog_excerpt_head', array(
+        'type' => 'hidden',
+        'label' => __('Blog Excerpt', 'flixita') ,
+        'section' => 'blog_general',
+    ));
+	
+	 // Enable / Disable
+    $wp_customize->add_setting('enable_blog_excerpt', array(
+        'default' => flixita_get_default_option( 'enable_blog_excerpt' ),
+        'capability' => 'edit_theme_options',
+		'priority' => 3,
+        'sanitize_callback' => 'flixita_sanitize_checkbox',
+    ));
+
+    $wp_customize->add_control(new Flixita_Customize_Toggle_Control($wp_customize, 'enable_blog_excerpt', array(
+        'label' => __('Enable / Disable ?', 'flixita') ,
+        'section' => 'blog_general'
+    )));
+	
+	// Excerpt Length //
+	$wp_customize->add_setting('blog_excerpt_length', array(
+        'default' => flixita_get_default_option( 'blog_excerpt_length' ),
+        'capability' => 'edit_theme_options',
+        'sanitize_callback' => 'flixita_sanitize_html',
+		'priority' => 3,
+    ));
+
+    $wp_customize->add_control('blog_excerpt_length', array(
+        'label' => __('Blog Excerpt Length', 'flixita') ,
+        'section' => 'blog_general',
+        'type' => 'number',
+    ));
+	
+	
+	// Button Label //
+    $wp_customize->add_setting('blog_excerpt_btn', array(
+        'default' => flixita_get_default_option( 'blog_excerpt_btn' ),
+        'sanitize_callback' => 'flixita_sanitize_html',
+        'capability' => 'edit_theme_options',
+		'priority' => 4,
+    ));
+
+    $wp_customize->add_control('blog_excerpt_btn', array(
+        'label' => __('Read More Button Label', 'flixita') ,
+        'section' => 'blog_general',
+        'type' => 'text',
+        'priority' => 21,
+    ));
+	
     /*=========================================
     Footer Copyright
     =========================================*/

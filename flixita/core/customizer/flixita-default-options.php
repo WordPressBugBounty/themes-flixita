@@ -26,6 +26,9 @@ if ( !function_exists( 'flixita_get_default_option' ) ):
 											'title',
 											'content',
 										),		
+			'enable_blog_excerpt' => '1',
+			'blog_excerpt_length' => '25',
+			'blog_excerpt_btn' => 'Read More',							
 			'footer_copyright' => wp_kses_post(sprintf( __( 'Copyright &copy; {current_year}. Created by %s. Powered by %s.', 'flixita' ), '<a href="#" target="_blank" rel="noopener">Themes Daddy</a>', '<a href="https://www.wordpress.org" target="_blank" rel="noopener">WordPress</a>' )),
 		);
 

@@ -295,5 +295,41 @@
             );
         }
     );
+	
+	 //top_news_title
+    wp.customize(
+        'top_news_title',
+        function(value) {
+            value.bind(
+                function(newval) {
+                    $('.top-news-section .home-top-news .title').text(newval);
+                }
+            );
+        }
+    );
+	
+	 //features_story_title
+    wp.customize(
+        'features_story_title',
+        function(value) {
+            value.bind(
+                function(newval) {
+                    $('.features-story-section .theme-main-heading .title').text(newval);
+                }
+            );
+        }
+    );
+	
+	//recent_news_title
+    wp.customize(
+        'recent_news_title',
+        function(value) {
+            value.bind(
+                function(newval) {
+                    $('.recent-news-section .theme-main-heading .title').text(newval);
+                }
+            );
+        }
+    );
 
 })(jQuery);
